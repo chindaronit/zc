@@ -1,0 +1,480 @@
+/* ==========================================================
+   Sidebar
+========================================================== */
+
+.sidebar {
+    width: 300px;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #f9f9f9;
+    border-right: 1px solid #e7e7e7;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    transition: width 0.25s ease;
+    overflow: hidden;
+}
+
+.collapsed {
+    width: 72px;
+}
+
+/* ==========================================================
+   Header
+========================================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 42px;
+
+    margin-bottom: 12px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+
+    user-select: none;
+}
+
+/* ==========================================================
+   Collapse Button
+========================================================== */
+
+.collapseButton {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    color: #666;
+
+    cursor: pointer;
+
+    transition: background .2s;
+}
+
+.collapseButton:hover {
+    background: #ececec;
+}
+
+/* ==========================================================
+   New Chat
+========================================================== */
+
+.newChat {
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 14px;
+
+    border-radius: 10px;
+
+    background: #eef4ff;
+
+    color: #2563eb;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: .2s;
+}
+
+.newChat:hover {
+    background: #dfeaff;
+}
+
+.newChat svg {
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   Divider
+========================================================== */
+
+.divider {
+    height: 1px;
+
+    background: #e9e9e9;
+
+    margin: 16px 0;
+}
+
+/* ==========================================================
+   Sections
+========================================================== */
+
+.section {
+    margin-top: 16px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 6px;
+}
+
+.title {
+    padding: 0 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    text-transform: uppercase;
+
+    color: #9ca3af;
+}
+
+/* ==========================================================
+   Chat History / Zeroclaw Items
+========================================================== */
+
+.item {
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 10px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    border-radius: 8px;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+.item:hover {
+    background: #ededed;
+}
+
+.item svg {
+    flex-shrink: 0;
+    color: #666;
+}
+
+.item span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================
+   View All
+========================================================== */
+
+.viewAll {
+    margin-top: 4px;
+
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 0 10px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.viewAll:hover {
+    background: #eef4ff;
+}
+
+/* ==========================================================
+   Navigation
+========================================================== */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+.navItem {
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 12px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #1f2937;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: .2s;
+}
+
+.navItem:hover {
+    background: #ededed;
+}
+
+.navItem svg {
+    flex-shrink: 0;
+    color: #666;
+}
+
+.navItem span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================
+   Active Route
+========================================================== */
+
+.active {
+    background: #e8f0ff;
+    color: #2563eb;
+}
+
+.active svg {
+    color: #2563eb;
+}
+
+/* ==========================================================
+   Spacer
+========================================================== */
+
+.spacer {
+    flex: 1;
+}
+
+/* ==========================================================
+   Status
+========================================================== */
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-top: 12px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 0 6px rgba(34, 197, 94, .35);
+}
+
+.statusText {
+    display: flex;
+    flex-direction: column;
+}
+
+.statusTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.statusSubtitle {
+    margin-top: 2px;
+
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+/* ==========================================================
+   Collapsed Sidebar
+========================================================== */
+
+.collapsed .logo,
+.collapsed .title,
+.collapsed .viewAll,
+.collapsed .statusText {
+    display: none;
+}
+
+.collapsed .newChat,
+.collapsed .item,
+.collapsed .navItem {
+    justify-content: center;
+    padding: 0;
+}
+
+.collapsed .navigation {
+    align-items: center;
+}
+
+.collapsed .section {
+    margin-top: 12px;
+}
+
+.collapsed .divider {
+    margin: 12px 0;
+}
+
+.collapsed .status {
+    justify-content: center;
+}
+
+.collapsed .collapseButton {
+    margin: 0 auto;
+}
+
+.collapsed .header {
+    justify-content: center;
+}
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #d6d6d6;
+    border-radius: 999px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #bdbdbd;
+}
+
+/* ==========================================================
+   Transitions
+========================================================== */
+
+.logo,
+.title,
+.item span,
+.navItem span,
+.newChat span,
+.statusText,
+.viewAll {
+    transition: opacity .15s ease;
+}
+
+/* ==========================================================
+   Focus
+========================================================== */
+
+.collapseButton:focus-visible,
+.newChat:focus-visible,
+.navItem:focus-visible,
+.item:focus-visible,
+.viewAll:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   Utility
+========================================================== */
+
+.newChat,
+.navItem,
+.item,
+.viewAll,
+.collapseButton {
+    user-select: none;
+}
+
+.newChat svg,
+.navItem svg,
+.item svg {
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 260px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: fixed;
+
+        left: 0;
+        top: 0;
+
+        z-index: 1000;
+    }
+
+}
