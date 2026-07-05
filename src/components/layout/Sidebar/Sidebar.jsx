@@ -1,240 +1,159 @@
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
-
 import styles from "./Sidebar.module.css";
+import Settings from "@/pages/settings/Settings";
 
 import {
-    ChevronLeft,
-    ChevronRight,
-    Plus,
-    MessageSquare,
-    Clock3,
-    CalendarClock,
-    Boxes,
-    FileCode2,
-    Settings,
-    ChevronRight as ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  MessageSquare,
+  CalendarClock,
+  Boxes,
+  FileCode2,
+  Settings as SettingsIcon,
+  Astroid,
 } from "lucide-react";
 
+const navItems = [
+  { to: "/cron", icon: CalendarClock, label: "Scheduled Jobs" },
+  { to: "/hub", icon: Boxes, label: "Skill Hub" },
+  { to: "/config", icon: FileCode2, label: "Config" },
+];
+
+const chatHistory = [
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+  { id: "react-ui", label: "React UI" },
+  { id: "docker", label: "Docker Setup" },
+  { id: "rag", label: "Explain RAG Pipeline" },
+];
+
 export default function Sidebar() {
-    const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
-    return (
-        <aside
-            className={`${styles.sidebar} ${
-                collapsed ? styles.collapsed : ""
-            }`}
+  return (
+    <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}>
+      {/* Header */}
+      <div className={styles.header}>
+        {!collapsed && <div className={styles.logo}>D-CLAW</div>}
+
+        <button
+          className={styles.collapseButton}
+          onClick={() => setCollapsed(!collapsed)}
         >
-            {/* Header */}
+          {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        </button>
+      </div>
 
-            <div className={styles.header}>
-                {!collapsed && (
-                    <div className={styles.logo}>
-                        Zeroclaw
-                    </div>
-                )}
+      {/* New Chat */}
+      <NavLink
+        to="/"
+        className={({ isActive }) =>
+          `${styles.newChat} ${isActive ? styles.active : ""}`
+        }
+      >
+        <Plus size={18} /> {!collapsed && <span>New Chat</span>}
+      </NavLink>
 
-                <button
-                    className={styles.collapseButton}
-                    onClick={() => setCollapsed(!collapsed)}
-                >
-                    {collapsed ? (
-                        <ChevronRight size={18} />
-                    ) : (
-                        <ChevronLeft size={18} />
-                    )}
-                </button>
+      {!collapsed && (
+        <>
+          {/* ---------------- Chat History ---------------- */}
+          {chatHistory.length > 0 && (
+            <div className={styles.section}>
+              <div className={styles.sectionHeader}>
+                <span className={styles.title}>Recent Chats</span>
+              </div>
+
+              <div className={styles.chatList}>
+                {chatHistory.map(({ id, label }, index) => (
+                  <NavLink
+                    key={`${id}-${index}`}
+                    to={`/chat/${id}`}
+                    className={styles.item}
+                  >
+                    <MessageSquare size={16} />
+                    <span>{label}</span>
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ---------------- D-claw ---------------- */}
+
+          <div className={styles.section}>
+            <div className={styles.sectionHeader}>
+              <span className={styles.title}>D-claw Initiated</span>
             </div>
 
-            {/* New Chat */}
-
-            <NavLink
-                to="/"
-                className={({ isActive }) =>
-                    `${styles.newChat} ${
-                        isActive ? styles.active : ""
-                    }`
-                }
-            >
-                <Plus size={18} />
-
-                {!collapsed && (
-                    <span>New Chat</span>
-                )}
+            <NavLink to="/chat/daily-summary" className={styles.item}>
+              <Astroid size={16} />
+              <span>Notifications</span>
             </NavLink>
+          </div>
 
-            {!collapsed && (
-                <>
-                    {/* ---------------- Chat History ---------------- */}
+          <div className={styles.divider} />
+        </>
+      )}
 
-                    <div className={styles.section}>
+      {/* Navigation */}
+      <nav className={styles.navigation}>
+        {navItems.map(({ to, icon: Icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `${styles.navItem} ${isActive ? styles.active : ""}`
+            }
+          >
+            <Icon size={18} />
+            {!collapsed && <span>{label}</span>}
+          </NavLink>
+        ))}
 
-                        <div className={styles.sectionHeader}>
-                            <span className={styles.title}>
-                                Chat History
-                            </span>
-                        </div>
+        <button
+            type="button"
+            className={styles.navItem}
+            onClick={() => setSettingsOpen(true)}
+        >
+            <SettingsIcon size={18} />
+            {!collapsed && <span>Settings</span>}
+        </button>
 
-                        <NavLink
-                            to="/chat/react-ui"
-                            className={styles.item}
-                        >
-                            <MessageSquare size={16} />
-                            <span>React UI</span>
-                        </NavLink>
+      </nav>
 
-                        <NavLink
-                            to="/chat/docker"
-                            className={styles.item}
-                        >
-                            <MessageSquare size={16} />
-                            <span>Docker Setup</span>
-                        </NavLink>
+      <div className={styles.spacer} />
+      <div className={styles.divider} />
 
-                        <NavLink
-                            to="/chat/rag"
-                            className={styles.item}
-                        >
-                            <MessageSquare size={16} />
-                            <span>Explain RAG Pipeline</span>
-                        </NavLink>
+      {/* Status */}
+      <div className={styles.status}>
+        <span className={styles.dot} />
 
-                        <button className={styles.viewAll}>
-                            <span>View all chats</span>
+        {!collapsed && (
+          <div className={styles.statusText}>
+            <span className={styles.statusTitle}>Connected</span>
 
-                            <ArrowRight size={15} />
-                        </button>
+            <span className={styles.statusSubtitle}>Backend is reachable</span>
+          </div>
+        )}
+      </div>
 
-                    </div>
-
-                    {/* ---------------- Zeroclaw ---------------- */}
-
-                    <div className={styles.section}>
-
-                        <div className={styles.sectionHeader}>
-                            <span className={styles.title}>
-                                Zeroclaw Initiated
-                            </span>
-                        </div>
-
-                        <NavLink
-                            to="/chat/daily-summary"
-                            className={styles.item}
-                        >
-                            <Clock3 size={16} />
-                            <span>Daily Summary</span>
-                        </NavLink>
-
-                        <NavLink
-                            to="/chat/reminder"
-                            className={styles.item}
-                        >
-                            <Clock3 size={16} />
-                            <span>Reminder: Backup DB</span>
-                        </NavLink>
-
-                        <button className={styles.viewAll}>
-                            <span>View all</span>
-
-                            <ArrowRight size={15} />
-                        </button>
-
-                    </div>
-
-                    <div className={styles.divider} />
-                </>
-            )}
-
-            {/* Navigation */}
-
-            <nav className={styles.navigation}>
-
-                <NavLink
-                    to="/jobs"
-                    className={({ isActive }) =>
-                        `${styles.navItem} ${
-                            isActive ? styles.active : ""
-                        }`
-                    }
-                >
-                    <CalendarClock size={18} />
-
-                    {!collapsed && (
-                        <span>Scheduled Jobs</span>
-                    )}
-                </NavLink>
-
-                <NavLink
-                    to="/skills"
-                    className={({ isActive }) =>
-                        `${styles.navItem} ${
-                            isActive ? styles.active : ""
-                        }`
-                    }
-                >
-                    <Boxes size={18} />
-
-                    {!collapsed && (
-                        <span>Skill Hub</span>
-                    )}
-                </NavLink>
-
-                <NavLink
-                    to="/config"
-                    className={({ isActive }) =>
-                        `${styles.navItem} ${
-                            isActive ? styles.active : ""
-                        }`
-                    }
-                >
-                    <FileCode2 size={18} />
-
-                    {!collapsed && (
-                        <span>Config</span>
-                    )}
-                </NavLink>
-
-                <NavLink
-                    to="/settings"
-                    className={({ isActive }) =>
-                        `${styles.navItem} ${
-                            isActive ? styles.active : ""
-                        }`
-                    }
-                >
-                    <Settings size={18} />
-
-                    {!collapsed && (
-                        <span>Settings</span>
-                    )}
-                </NavLink>
-
-            </nav>
-
-            <div className={styles.spacer} />
-
-            <div className={styles.divider} />
-
-            {/* Status */}
-
-            <div className={styles.status}>
-
-                <span className={styles.dot} />
-
-                {!collapsed && (
-                    <div className={styles.statusText}>
-                        <span className={styles.statusTitle}>
-                            Connected
-                        </span>
-
-                        <span className={styles.statusSubtitle}>
-                            Backend is reachable
-                        </span>
-                    </div>
-                )}
-
-            </div>
-
-        </aside>
-    );
+      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+    </aside>
+  );
 }

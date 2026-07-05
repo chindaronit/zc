@@ -1,25 +1,16 @@
 import { useMemo, useState } from "react";
-
 import styles from "./SkillHubPage.module.css";
-
-import { getHubSkills, getLocalSkills } from "./data";
-
-import SkillTabs from "./SkillTabs";
-import SkillCard from "./SkillCard";
-import EmptyState from "./EmptyState";
+import { getHubSkills, getLocalSkills } from "./components/data";
+import SkillTabs from "./components/SkillTabs";
+import SkillCard from "./components/SkillCard";
+import EmptyState from "./components/EmptyState";
+import { SectionHeader } from "@/components/common/SectionHeader";
 
 export default function SkillHubPage() {
-
     const [activeTab, setActiveTab] = useState("hub");
-
-    // TODO: Replace with API call later
     const hubSkills = useMemo(() => getHubSkills(), []);
     const localSkills = useMemo(() => getLocalSkills(), []);
-
-    const skills =
-        activeTab === "hub"
-            ? hubSkills
-            : localSkills;
+    const skills = activeTab === "hub" ? hubSkills : localSkills;
 
     const handleInstall = (skill) => {
         console.log("Install:", skill.title);
@@ -33,33 +24,21 @@ export default function SkillHubPage() {
         <div className={styles.page}>
 
             {/* ---------------- Header ---------------- */}
-
             <div className={styles.header}>
-
-                <div>
-
-                    <h1 className={styles.heading}>
-                        Skill Hub
-                    </h1>
-
-                    <p className={styles.subtitle}>
-                        Install skills from the Hub or configure skills already
-                        available on your local system.
-                    </p>
-
-                </div>
+                <SectionHeader
+                    title="Skill Hub"
+                    description="Install skills from the Hub or configure skills already
+                        available on your local system."
+                />
 
                 <SkillTabs
                     activeTab={activeTab}
                     onTabChange={setActiveTab}
                 />
-
             </div>
 
             {/* ---------------- Content ---------------- */}
-
             {skills.length === 0 ? (
-
                 <EmptyState
                     title={
                         activeTab === "hub"
@@ -78,13 +57,9 @@ export default function SkillHubPage() {
                     }
                     onClick={() => setActiveTab("hub")}
                 />
-
             ) : (
-
                 <div className={styles.skillGrid}>
-
                     {skills.map((skill) => (
-
                         <SkillCard
                             key={skill.id}
                             title={skill.title}
@@ -97,13 +72,9 @@ export default function SkillHubPage() {
                             onInstall={() => handleInstall(skill)}
                             onConfigure={() => handleConfigure(skill)}
                         />
-
                     ))}
-
                 </div>
-
             )}
-
         </div>
     );
 }

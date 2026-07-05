@@ -3,24 +3,13 @@
 ========================================================== */
 
 .page {
-    height: 100%;
-
     display: flex;
     flex-direction: column;
-
+    height: 100%;
     padding: 32px 36px;
-
     background: #fcfcfd;
-
-    overflow: hidden;
-
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* ==========================================================
@@ -31,30 +20,9 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-
+    gap: 24px;
     margin-bottom: 28px;
-}
-
-.heading {
-    margin: 0;
-
-    font-size: 30px;
-    font-weight: 700;
-
-    letter-spacing: -.5px;
-
-    color: #111827;
-}
-
-.subtitle {
-    margin-top: 8px;
-
-    max-width: 640px;
-
-    font-size: 15px;
-    line-height: 1.6;
-
-    color: #667085;
+    flex-shrink: 0;
 }
 
 /* ==========================================================
@@ -63,36 +31,25 @@
 
 .tabsContainer {
     display: inline-flex;
-
     padding: 4px;
-
     gap: 4px;
-
     background: #f4f5f7;
-
     border: 1px solid #e5e7eb;
-
     border-radius: 12px;
+    flex-shrink: 0;
 }
 
 .tab {
     min-width: 95px;
-
     height: 38px;
-
     border: none;
-
     background: transparent;
-
+    text-align: center;
     border-radius: 9px;
-
     font-size: 14px;
     font-weight: 600;
-
     color: #667085;
-
     cursor: pointer;
-
     transition: .2s;
 }
 
@@ -102,12 +59,10 @@
 
 .activeTab {
     background: white;
-
     color: #2563eb;
-
     box-shadow:
-        0 1px 2px rgba(0,0,0,.06),
-        0 4px 12px rgba(0,0,0,.04);
+        0 1px 2px rgba(0, 0, 0, .06),
+        0 4px 12px rgba(0, 0, 0, .04);
 }
 
 /* ==========================================================
@@ -115,20 +70,19 @@
 ========================================================== */
 
 .skillGrid {
-    flex: 1;
-
-    overflow-y: auto;
-
     display: grid;
-
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-
     gap: 22px;
+    align-items: start;
+    align-content: start;
+    padding-bottom: 40px;
+}
 
-    padding-right: 8px;
-
-    scrollbar-width: thin;
-    scrollbar-color: #cfd4dc transparent;
+.skillGrid::after {
+    content: "";
+    display: block;
+    height: 40px;
+    grid-column: 1 / -1;
 }
 
 .skillGrid::-webkit-scrollbar {
@@ -141,133 +95,14 @@
 
 .skillGrid::-webkit-scrollbar-thumb {
     background: #cfd4dc;
-
     border-radius: 999px;
-
     border: 2px solid transparent;
-
     background-clip: padding-box;
 }
 
 .skillGrid::-webkit-scrollbar-thumb:hover {
     background: #b8bec8;
-
     background-clip: padding-box;
-}
-
-/* ==========================================================
-   Skill Card
-========================================================== */
-
-.skillCard {
-    display: flex;
-    flex-direction: column;
-
-    padding: 20px;
-
-    background: white;
-
-    border: 1px solid #eceff3;
-
-    border-radius: 14px;
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        border-color .18s ease;
-}
-
-.skillCard:hover {
-    transform: translateY(-2px);
-
-    border-color: #d9e1ea;
-
-    box-shadow:
-        0 10px 28px rgba(15,23,42,.07);
-}
-
-.skillHeader {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: flex-start;
-
-    margin-bottom: 14px;
-}
-
-.skillTitleContainer {
-    display: flex;
-    flex-direction: column;
-
-    gap: 4px;
-}
-
-.skillTitle {
-    margin: 0;
-
-    font-size: 20px;
-    font-weight: 650;
-
-    color: #111827;
-}
-
-.skillVersion {
-    font-size: 12px;
-
-    color: #98a2b3;
-}
-
-.installedBadge {
-    padding: 5px 10px;
-
-    background: #ecfdf3;
-
-    color: #16a34a;
-
-    border-radius: 999px;
-
-    font-size: 11px;
-
-    font-weight: 600;
-}
-
-.skillDescription {
-    flex: 1;
-
-    margin: 0;
-
-    font-size: 15px;
-
-    line-height: 1.65;
-
-    color: #667085;
-}
-
-.skillMeta {
-    display: flex;
-
-    gap: 8px;
-
-    align-items: center;
-
-    margin-top: 18px;
-
-    font-size: 13px;
-
-    color: #98a2b3;
-}
-
-.separator {
-    color: #d0d5dd;
-}
-
-.skillFooter {
-    display: flex;
-
-    justify-content: flex-end;
-
-    margin-top: 20px;
 }
 
 /* ==========================================================
@@ -276,45 +111,35 @@
 
 .primaryButton {
     height: 36px;
-
     padding: 0 16px;
-
     border: none;
-
     border-radius: 9px;
-
     background: #2563eb;
-
     color: white;
-
     font-size: 13px;
-
     font-weight: 600;
-
     cursor: pointer;
-
-    transition: .18s;
+    transition:
+        background .18s ease,
+        transform .18s ease;
 }
 
 .primaryButton:hover {
     background: #1d4ed8;
 }
 
+.primaryButton:active {
+    transform: scale(.98);
+}
+
 .secondaryButton {
     height: 36px;
-
     padding: 0 16px;
-
     border: 1px solid #e5e7eb;
-
     border-radius: 9px;
-
     background: #f8fafc;
-
     color: #98a2b3;
-
     font-size: 13px;
-
     font-weight: 600;
 }
 
@@ -324,53 +149,140 @@
 
 .emptyState {
     flex: 1;
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
-
     text-align: center;
 }
 
 .emptyIllustration {
     width: 88px;
     height: 88px;
-
     border-radius: 22px;
-
     background: #f5f7fb;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 40px;
-
     margin-bottom: 26px;
 }
 
 .emptyTitle {
     margin: 0;
-
     font-size: 28px;
-
     font-weight: 700;
-
     color: #111827;
 }
 
 .emptyDescription {
-    margin-top: 10px;
-
+    margin: 10px 0 0;
     max-width: 500px;
-
     font-size: 15px;
-
     line-height: 1.7;
-
     color: #667085;
+}
+
+.card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eceff3 !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        border-color .18s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: #d8dee8 !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08) !important;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px !important;
+}
+
+.title {
+    margin-bottom: 14px !important;
+    font-size: 18px !important;
+    font-weight: 650 !important;
+    color: #111827;
+}
+
+.description {
+    color: #667085;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+}
+
+.expanded {
+    display: block;
+    overflow: visible;
+}
+
+.moreButton {
+    margin-top: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.moreButton:hover {
+    text-decoration: underline;
+}
+
+.actions {
+    padding: 22px !important;
+    padding-top: 0 !important;
+    justify-content: flex-end;
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width: 900px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tabsContainer {
+        width: fit-content;
+    }
+
+    .skillGrid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 24px;
+    }
+
+    .heading {
+        font-size: 26px;
+    }
+
+    .skillGrid {
+        grid-template-columns: 1fr;
+    }
 }

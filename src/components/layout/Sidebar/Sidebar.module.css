@@ -1,26 +1,74 @@
 /* ==========================================================
+   Design tokens — everything scales from here
+========================================================== */
+
+.sidebar {
+    /* sizing */
+    --sidebar-width-expanded: clamp(220px, 18vw, 280px);
+    --sidebar-width-collapsed: clamp(64px, 6vw, 76px);
+    --sidebar-width: var(--sidebar-width-expanded);
+
+    --gap-unit: clamp(0.375rem, 0.5vw, 0.625rem);
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --font-sm: clamp(0.75rem, 0.7rem + 0.1vw, 0.8125rem);
+    --font-xs: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
+    --font-logo: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+
+    --row-height: clamp(2.125rem, 2rem + 0.3vw, 2.625rem);
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.2s ease;
+    --transition-width: 0.25s ease;
+}
+
+/* Respect reduced-motion preference across the whole component */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .logo,
+    .title,
+    .item span,
+    .navItem span,
+    .newChat span,
+    .statusText,
+    .viewAll,
+    .collapseButton,
+    .newChat,
+    .navItem,
+    .item {
+        transition: none !important;
+    }
+}
+
+/* Dark mode, opt-in via system preference */
+/* Dark mode disabled per request — background stays as the original
+   light theme (--color-bg keeps its default value from :root above). */
+
+/* ==========================================================
    Sidebar
 ========================================================== */
 
 .sidebar {
-    width: 300px;
-    height: 100vh;
-
+    width: var(--sidebar-width);
+    height: 100dvh;
     display: flex;
     flex-direction: column;
-
-    background: #f9f9f9;
-    border-right: 1px solid #e7e7e7;
-
-    padding: 12px;
+    background: var(--color-bg);
+    border-right: 1px solid var(--color-border);
+    padding: clamp(0.5rem, 1vw, 0.875rem);
+    padding-top: calc(clamp(0.5rem, 1vw, 0.875rem) + env(safe-area-inset-top));
+    padding-bottom: calc(clamp(0.5rem, 1vw, 0.875rem) + env(safe-area-inset-bottom));
+    padding-left: calc(clamp(0.5rem, 1vw, 0.875rem) + env(safe-area-inset-left));
     box-sizing: border-box;
-
-    transition: width 0.25s ease;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: width var(--transition-width), transform var(--transition-width);
+    contain: layout style;
 }
 
 .collapsed {
-    width: 72px;
+    --sidebar-width: var(--sidebar-width-collapsed);
 }
 
 /* ==========================================================
@@ -31,18 +79,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    min-height: 42px;
-
-    margin-bottom: 12px;
+    min-height: var(--row-height);
+    margin-bottom: var(--gap-unit);
+    gap: var(--gap-unit);
 }
 
 .logo {
-    font-size: 18px;
+    font-size: var(--font-logo);
     font-weight: 700;
-    color: #111827;
-
+    color: var(--color-text-strong);
     user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* ==========================================================
@@ -50,29 +99,23 @@
 ========================================================== */
 
 .collapseButton {
-    width: 34px;
-    height: 34px;
-
+    width: clamp(30px, 3vw, 34px);
+    height: clamp(30px, 3vw, 34px);
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: none;
     outline: none;
-
     background: transparent;
-
-    border-radius: 8px;
-
-    color: #666;
-
+    border-radius: var(--radius-sm);
+    color: var(--color-icon);
     cursor: pointer;
-
-    transition: background .2s;
+    transition: background var(--transition-base);
 }
 
 .collapseButton:hover {
-    background: #ececec;
+    background: var(--color-hover);
 }
 
 /* ==========================================================
@@ -80,30 +123,23 @@
 ========================================================== */
 
 .newChat {
-    height: 42px;
-
+    height: var(--row-height);
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    padding: 0 14px;
-
-    border-radius: 10px;
-
-    background: #eef4ff;
-
-    color: #2563eb;
-
-    font-size: 14px;
+    gap: var(--gap-unit);
+    padding: 0 clamp(0.75rem, 1vw, 0.875rem);
+    border-radius: var(--radius-md);
+    background: var(--color-accent-bg);
+    color: var(--color-accent);
+    font-size: var(--font-sm);
     font-weight: 600;
-
     text-decoration: none;
-
-    transition: .2s;
+    margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+    transition: background var(--transition-base);
 }
 
 .newChat:hover {
-    background: #dfeaff;
+    background: var(--color-accent-bg-hover);
 }
 
 .newChat svg {
@@ -116,10 +152,9 @@
 
 .divider {
     height: 1px;
-
-    background: #e9e9e9;
-
-    margin: 16px 0;
+    flex-shrink: 0;
+    background: var(--color-border);
+    margin: clamp(0.75rem, 1.2vw, 1rem) 0;
 }
 
 /* ==========================================================
@@ -127,75 +162,89 @@
 ========================================================== */
 
 .section {
-    margin-top: 16px;
+    margin-top: clamp(0.75rem, 1.2vw, 1rem);
+    min-width: 0;
 }
 
 .sectionHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     margin-bottom: 6px;
 }
 
 .title {
     padding: 0 8px;
-
-    font-size: 11px;
-
+    font-size: var(--font-xs);
     font-weight: 700;
-
     letter-spacing: .5px;
-
     text-transform: uppercase;
-
-    color: #9ca3af;
+    color: var(--color-text-muted);
+    white-space: nowrap;
 }
 
 /* ==========================================================
-   Chat History / Zeroclaw Items
+   Chat History / List Items
 ========================================================== */
 
-.item {
-    height: 34px;
+.chatList {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--row-height) * 10);
+    overflow-y: auto;
+    padding-right: 4px;
+}
 
+.chatList::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chatList::-webkit-scrollbar-thumb {
+    background: #d6d6d6;
+    border-radius: 999px;
+}
+
+.chatList::-webkit-scrollbar-thumb:hover {
+    background: #bdbdbd;
+}
+
+.item {
+    height: var(--row-height);
+    flex-shrink: 0;
+    min-width: 0;
     display: flex;
     align-items: center;
-    gap: 10px;
-
+    gap: var(--gap-unit);
     padding: 0 10px;
-
     border: none;
     outline: none;
-
     background: transparent;
-
-    border-radius: 8px;
-
-    color: #374151;
-
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
     text-decoration: none;
-
-    font-size: 13px;
-
+    font-size: var(--font-sm);
     cursor: pointer;
-
-    transition: .15s;
+    transition: background var(--transition-fast);
 }
 
 .item:hover {
-    background: #ededed;
+    background: var(--color-hover);
 }
 
 .item svg {
     flex-shrink: 0;
-    color: #666;
+    color: var(--color-icon);
 }
 
 .item span {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    min-width: 0;
 }
 
 /* ==========================================================
@@ -204,34 +253,25 @@
 
 .viewAll {
     margin-top: 4px;
-
-    height: 32px;
-
+    height: clamp(1.75rem, 2vw, 2rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     width: 100%;
-
     padding: 0 10px;
-
     border: none;
     outline: none;
-
     background: transparent;
-
-    color: #2563eb;
-
-    font-size: 13px;
+    color: var(--color-accent);
+    font-size: var(--font-sm);
     font-weight: 500;
-
-    border-radius: 8px;
-
+    border-radius: var(--radius-sm);
     cursor: pointer;
+    transition: background var(--transition-fast);
 }
 
 .viewAll:hover {
-    background: #eef4ff;
+    background: var(--color-accent-bg);
 }
 
 /* ==========================================================
@@ -241,44 +281,44 @@
 .navigation {
     display: flex;
     flex-direction: column;
-
     gap: 2px;
 }
 
 .navItem {
-    height: 40px;
-
+    height: var(--row-height);
+    min-width: 0;
     display: flex;
     align-items: center;
-    gap: 12px;
-
+    gap: var(--gap-unit);
     padding: 0 12px;
-
-    border-radius: 10px;
-
+    border-radius: var(--radius-md);
     text-decoration: none;
-
-    color: #1f2937;
-
-    font-size: 14px;
+    color: var(--color-text);
+    font-size: var(--font-sm);
     font-weight: 500;
-
-    transition: .2s;
+    transition: background var(--transition-base);
 }
 
 .navItem:hover {
-    background: #ededed;
+    background: var(--color-hover);
 }
 
 .navItem svg {
     flex-shrink: 0;
-    color: #666;
+    color: var(--color-icon);
 }
 
 .navItem span {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    min-width: 0;
+}
+
+button {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 
 /* ==========================================================
@@ -286,12 +326,27 @@
 ========================================================== */
 
 .active {
-    background: #e8f0ff;
-    color: #2563eb;
+    position: relative;
+    background: linear-gradient(180deg, var(--color-accent-bg), var(--color-accent-bg-hover));
+    color: var(--color-accent);
+    box-shadow:
+        inset 0 0 0 1px rgba(37, 99, 235, .08),
+        0 1px 2px rgba(37, 99, 235, .08);
 }
 
 .active svg {
-    color: #2563eb;
+    color: var(--color-accent);
+}
+
+.active::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--color-accent);
 }
 
 /* ==========================================================
@@ -300,6 +355,7 @@
 
 .spacer {
     flex: 1;
+    min-height: var(--gap-unit);
 }
 
 /* ==========================================================
@@ -309,41 +365,42 @@
 .status {
     display: flex;
     align-items: center;
-    gap: 10px;
-
-    padding-top: 12px;
+    gap: var(--gap-unit);
+    padding-top: clamp(0.75rem, 1.2vw, 1rem);
+    flex-shrink: 0;
 }
 
 .dot {
     width: 10px;
     height: 10px;
-
     border-radius: 50%;
-
-    background: #22c55e;
-
+    background: var(--color-status-dot);
     flex-shrink: 0;
-
     box-shadow: 0 0 6px rgba(34, 197, 94, .35);
 }
 
 .statusText {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .statusTitle {
-    font-size: 13px;
+    font-size: var(--font-sm);
     font-weight: 600;
-    color: #111827;
+    color: var(--color-text-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .statusSubtitle {
     margin-top: 2px;
-
-    font-size: 11px;
-
-    color: #9ca3af;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ==========================================================
@@ -360,8 +417,18 @@
 .collapsed .newChat,
 .collapsed .item,
 .collapsed .navItem {
-    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-inline: auto;
     padding: 0;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+}
+
+.collapsed .newChat span,
+.collapsed .item span,
+.collapsed .navItem span {
+    display: none;
 }
 
 .collapsed .navigation {
@@ -388,9 +455,18 @@
     justify-content: center;
 }
 
+.collapsed .active::before {
+    display: none;
+}
+
 /* ==========================================================
    Scrollbar
 ========================================================== */
+
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+}
 
 .sidebar::-webkit-scrollbar {
     width: 6px;
@@ -401,12 +477,12 @@
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-    background: #d6d6d6;
+    background: var(--color-scrollbar);
     border-radius: 999px;
 }
 
 .sidebar::-webkit-scrollbar-thumb:hover {
-    background: #bdbdbd;
+    background: var(--color-scrollbar-hover);
 }
 
 /* ==========================================================
@@ -420,7 +496,7 @@
 .newChat span,
 .statusText,
 .viewAll {
-    transition: opacity .15s ease;
+    transition: opacity var(--transition-fast);
 }
 
 /* ==========================================================
@@ -432,7 +508,7 @@
 .navItem:focus-visible,
 .item:focus-visible,
 .viewAll:focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
@@ -446,6 +522,7 @@
 .viewAll,
 .collapseButton {
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .newChat svg,
@@ -454,27 +531,149 @@
     flex-shrink: 0;
 }
 
-/* ==========================================================
-   Responsive
-========================================================== */
-
-@media (max-width: 900px) {
-
-    .sidebar {
-        width: 260px;
+/* Larger hit-targets on touch/coarse-pointer devices (phones, tablets) */
+@media (hover: none) and (pointer: coarse) {
+    .newChat,
+    .navItem,
+    .item {
+        min-height: 44px;
     }
 
+    .collapseButton {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ==========================================================
+   Responsive breakpoints
+   Mobile-first drawer behaviour:
+   - Below 700px the sidebar becomes an off-canvas drawer controlled
+     by a `.open` class toggled from JS (e.g. a hamburger button).
+   - Between 700–1024px it auto-narrows toward the collapsed width.
+   - Above 1024px it uses the fluid clamp() widths defined in tokens.
+========================================================== */
+
+/* Small laptops / tablets landscape: let the fluid clamp do the work,
+   just tighten the ceiling a bit so it doesn't eat too much layout */
+@media (max-width: 1024px) {
+    .sidebar {
+        --sidebar-width-expanded: clamp(200px, 22vw, 240px);
+    }
+}
+
+/* Tablets portrait: shrink further, keep it usable but compact */
+@media (max-width: 900px) {
+    .sidebar {
+        --sidebar-width-expanded: clamp(180px, 60vw, 240px);
+    }
+}
+
+/* Phones and narrow tablets: sidebar becomes a fixed off-canvas drawer */
+@media (max-width: 700px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+
+        --sidebar-width-expanded: min(80vw, 300px);
+        --sidebar-width-collapsed: 64px;
+
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 2px 0 16px rgba(0, 0, 0, .12);
+    }
+
+    /* Collapsed state is meaningless mid-drawer on mobile; treat
+       collapsed the same as fully hidden unless explicitly open */
+    .sidebar.collapsed:not(.open) {
+        transform: translateX(-100%);
+    }
+}
+
+/* Very small phones: trim padding and row heights further */
+@media (max-width: 400px) {
+    .sidebar {
+        --sidebar-width-expanded: min(85vw, 260px);
+        padding: 0.5rem;
+    }
+
+    .row-height-fallback {
+        --row-height: 2rem;
+    }
+}
+
+/* Short viewports (landscape phones, small laptops with browser chrome):
+   compact vertical rhythm so nothing gets clipped */
+@media (max-height: 480px) {
+    .sidebar {
+        --row-height: clamp(1.75rem, 6vh, 2.25rem);
+    }
+
+    .section {
+        margin-top: 0.5rem;
+    }
+
+    .divider {
+        margin: 0.5rem 0;
+    }
+
+    .status {
+        padding-top: 0.5rem;
+    }
+}
+
+/* Foldables / ultra-narrow (< 320px): last-resort minimum */
+@media (max-width: 320px) {
+    .sidebar {
+        --sidebar-width-expanded: 90vw;
+    }
+}
+
+/* Large desktop / ultrawide: cap growth so the sidebar never becomes
+   disproportionately wide */
+@media (min-width: 1600px) {
+    .sidebar {
+        --sidebar-width-expanded: 280px;
+    }
+}
+
+/* High-density displays: crisper hairline borders */
+@media (min-resolution: 2dppx) {
+    .sidebar {
+        border-right-width: 0.5px;
+    }
+}
+
+/* Print: sidebar navigation is not useful on paper */
+@media print {
+    .sidebar {
+        display: none;
+    }
+}
+
+/* Backdrop shown behind the drawer on mobile — pair with a sibling
+   element in markup, e.g. <div className={styles.backdrop} onClick={...} /> */
+.backdrop {
+    display: none;
 }
 
 @media (max-width: 700px) {
-
-    .sidebar {
+    .backdrop {
+        display: none;
         position: fixed;
-
-        left: 0;
-        top: 0;
-
-        z-index: 1000;
+        inset: 0;
+        background: rgba(0, 0, 0, .35);
+        z-index: 999;
+        transition: opacity var(--transition-base);
     }
 
+    .backdrop.visible {
+        display: block;
+    }
 }

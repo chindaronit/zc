@@ -18,7 +18,64 @@ body,
     background: #fcfcfd;
 
     color: #111827;
+    --color-bg: #f9f9f9;
+    --color-border: #e7e7e7;
+    --color-text: #1f2937;
+    --color-text-strong: #111827;
+    --color-text-muted: #9ca3af;
+    --color-icon: #666666;
+    --color-hover: #ededed;
+    --color-accent: #2563eb;
+    --color-accent-bg: #eef4ff;
+    --color-accent-bg-hover: #dfeaff;
+    --color-focus-ring: #60a5fa;
+    --color-scrollbar: #d6d6d6;
+    --color-scrollbar-hover: #bdbdbd;
+    --color-status-dot: #22c55e;
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================
+   Section header
+========================================================== */
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.sectionTitle {
+    margin: 0 !important;
+    font-size: 24px !important;
+    font-weight: 650 !important;
+    color: #111827;
+    font-family: inherit !important;
+}
+
+.sectionDescription {
+    max-width: 720px;
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    color: #667085;
+    font-family: inherit !important;
+}
+
+.sectionAction {
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   Toml Editor
+========================================================== */
+
+.monaco-editor .monaco-hover,
+.monaco-hover,
+.context-view.monaco-hover {
+    display: none !important;
 }

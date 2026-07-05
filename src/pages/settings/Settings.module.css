@@ -1,0 +1,301 @@
+.paper {
+    background: #212121 !important;
+    border-radius: 16px !important;
+    max-height: 640px !important;
+}
+
+.container {
+    display: flex;
+    height: 600px;
+    width: 100%;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    width: 180px;
+    flex-shrink: 0;
+    background: #171717;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+}
+
+.closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.closeButton:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.navExternalIcon {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.navItem:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.navItemActive {
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+}
+
+/* ---------- Content ---------- */
+.content {
+    flex: 1;
+    padding: 24px 32px;
+    overflow-y: auto;
+}
+
+.heading {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 0 0 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+.rowLabel {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.select {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 13.5px !important;
+}
+
+.select :global(.MuiSelect-icon) {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.menuPaper {
+    background: #2a2a2a !important;
+    color: #fff !important;
+}
+
+.rowText {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13.5px;
+}
+
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+}
+
+.placeholderText {
+    margin-top: 24px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13.5px;
+}
+
+/* ---------- Contact ---------- */
+.contactList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.contactCard {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.contactCard:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.contactCard:hover .contactArrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+.contactIconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.contactText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    text-align: left;
+}
+
+.contactTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.contactDescription {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.contactArrow {
+    color: rgba(255, 255, 255, 0.35);
+    opacity: 0.6;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    flex-shrink: 0;
+}
+
+.contentWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.content {
+    flex: 1;
+    padding: 24px 32px;
+    overflow-y: auto;
+}
+
+.applyBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: #1a1a1a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.applyText {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.applyActions {
+    display: flex;
+    gap: 8px;
+}
+
+.cancelButton {
+    color: rgba(255, 255, 255, 0.65) !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+    padding: 6px 14px !important;
+}
+
+.cancelButton:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.applyButton {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    border-radius: 8px !important;
+    padding: 6px 18px !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+}
+
+.portInput {
+    width: 100px;
+}
+
+.portInput :global(.MuiInput-input) {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    text-align: right;
+}
+
+.portInput :global(.MuiInput-underline:before) {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.portInput :global(.MuiInput-underline:hover:not(.Mui-disabled):before) {
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.portInput :global(.MuiInput-underline:after) {
+    border-bottom-color: #8b5cf6;
+}
+
+.portInput :global(.MuiFormHelperText-root) {
+    color: #f87171;
+    font-size: 11px;
+    text-align: right;
+    margin-right: 0;
+}
